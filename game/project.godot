@@ -18,28 +18,44 @@ window/stretch/mode="canvas_items"
 [input]
 
 left={
-"deadzone": 0.5,
-"events": [Object(InputEventKey,"physical_keycode":65), Object(InputEventKey,"keycode":4194319)]
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"physical_keycode":65), Object(InputEventKey,"keycode":4194319),
+Object(InputEventJoypadMotion,"device":-1,"axis":0,"axis_value":-1.0),
+Object(InputEventJoypadButton,"device":-1,"button_index":13)]
 }
 right={
-"deadzone": 0.5,
-"events": [Object(InputEventKey,"physical_keycode":68), Object(InputEventKey,"keycode":4194321)]
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"physical_keycode":68), Object(InputEventKey,"keycode":4194321),
+Object(InputEventJoypadMotion,"device":-1,"axis":0,"axis_value":1.0),
+Object(InputEventJoypadButton,"device":-1,"button_index":14)]
 }
 forward={
-"deadzone": 0.5,
-"events": [Object(InputEventKey,"physical_keycode":87), Object(InputEventKey,"keycode":4194320)]
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"physical_keycode":87), Object(InputEventKey,"keycode":4194320),
+Object(InputEventJoypadMotion,"device":-1,"axis":1,"axis_value":-1.0),
+Object(InputEventJoypadButton,"device":-1,"button_index":11)]
 }
 back={
-"deadzone": 0.5,
-"events": [Object(InputEventKey,"physical_keycode":83), Object(InputEventKey,"keycode":4194322)]
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"physical_keycode":83), Object(InputEventKey,"keycode":4194322),
+Object(InputEventJoypadMotion,"device":-1,"axis":1,"axis_value":1.0),
+Object(InputEventJoypadButton,"device":-1,"button_index":12)]
 }
 jump={
 "deadzone": 0.5,
-"events": [Object(InputEventKey,"physical_keycode":32)]
+"events": [Object(InputEventKey,"physical_keycode":32), Object(InputEventJoypadButton,"device":-1,"button_index":0)]
 }
 restart={
 "deadzone": 0.5,
-"events": [Object(InputEventKey,"physical_keycode":82)]
+"events": [Object(InputEventKey,"physical_keycode":82), Object(InputEventJoypadButton,"device":-1,"button_index":6)]
+}
+look_left={
+"deadzone": 0.22,
+"events": [Object(InputEventJoypadMotion,"device":-1,"axis":2,"axis_value":-1.0)]
+}
+look_right={
+"deadzone": 0.22,
+"events": [Object(InputEventJoypadMotion,"device":-1,"axis":2,"axis_value":1.0)]
 }
 
 [rendering]

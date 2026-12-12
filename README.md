@@ -10,13 +10,20 @@ An open-world 3D platformer about a cat, made together. **Bell Hill** is a tiny 
 2. **Play for 10 minutes.** In Finder, double-click **Play Mochi.command**. A Terminal window opens with the game. Try reaching the bell by both paths. Let the other person discover their own route. Switch roles.
 3. **Choose one change in 5 minutes.** Ask each other which part you'd do again and what you wish the cat could do. Pick one thing to test, then play the same hill again.
 
-| Action | Control |
-| --- | --- |
-| Move | Arrow keys or WASD |
-| Jump | Space |
-| Rotate the view | Drag left or right with the mouse or trackpad pressed |
-| Return to the start and reset the bell | R |
-| Quit | Close the game window |
+| Action | Keyboard and mouse | PS5 DualSense |
+| --- | --- | --- |
+| Move | Arrow keys or WASD | Left stick or D-pad |
+| Jump | Space | Cross (×) |
+| Rotate the view | Drag left or right | Right stick left or right |
+| Return to the start and reset the bell | R | Options |
+
+## Play with a controller on Mac
+
+The easiest way to start is to plug the DualSense directly into the Mac with a USB-C cable that carries data. For [Bluetooth pairing](https://support.apple.com/en-us/111100), unplug the controller and turn it off. Hold **PS + Create** until the light bar flashes, then select the controller in **System Settings → Bluetooth**. Create is the small button to the left of the touchpad.
+
+Launch **Play Mochi.command** as usual. You can connect while playing, too. The hints change when you switch between the controller and keyboard. Tilt the left stick gently to walk or push it all the way to run. Close the game window to quit.
+
+Other gamepads use the same positions if Godot detects them. On a Switch 2 Pro Controller, try **B** for jump and **+** for restart. If moving the stick doesn't bring up controller hints on this Mac, use the DualSense.
 
 ## Change something yourselves
 
@@ -38,9 +45,10 @@ This Mac has a project-local copy of **Godot 4.7.2 Standard** at `.tools/Godot.a
 
 On a second computer, download [Godot 4.7.2 Standard](https://godotengine.org/download/archive/4.7.2-stable/) for that system, extract it, then use Godot's Import option to select [game/project.godot](game/project.godot). On Mac, place Godot.app in Applications to use the launchers. Matching [export templates](https://godotengine.org/download/macos/) are needed later to package a standalone game.
 
-From the project folder on Mac, these checks import the project and exercise both routes, the bell, restart and water recovery.
+From the project folder on Mac, these checks import the project, exercise both routes and simulate gamepad inputs. The last check tests the game bindings without requiring a physical controller.
 
 ```sh
 "./Play Mochi.command" --headless --import
 "./Play Mochi.command" --headless --fixed-fps 60 --script ../tests/routes.gd
+"./Play Mochi.command" --headless --fixed-fps 60 --script ../tests/controller.gd
 ```
