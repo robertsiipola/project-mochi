@@ -1,0 +1,11 @@
+# The local editor and temporary files
+/.tools/
+/tmp/
+.DS_Store
+
+# Godot caches, builds and local credentials
+.godot/
+/builds/
+export_credentials.cfg
+.env
+.env.local
