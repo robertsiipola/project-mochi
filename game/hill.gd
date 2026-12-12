@@ -1,34 +1,84 @@
 extends Node3D
 
 const Shape = preload("res://shapes.gd")
+const TURN_SPEED := 2.4 # radians per second at full stick travel
 @onready var cat: CharacterBody3D = $Cat
 @onready var camera: Camera3D = $Camera
+@onready var keyboard_controls: String = $HUD/Controls.text
+var controls_device := -1
+var camera_focus := Vector3.ZERO
 var yaw := 0.0
 
 
 func _ready() -> void:
 	decorate()
 	follow_cat(1.0)
+	Input.joy_connection_changed.connect(_controller_changed)
+	var pads := Input.get_connected_joypads()
+	if not pads.is_empty():
+		_show_controls(pads[0])
+
+
+func _controller_changed(device: int, connected: bool) -> void:
+	if connected:
+		_show_controls(device)
+	elif device == controls_device:
+		var pads := Input.get_connected_joypads()
+		_show_controls(-1 if pads.is_empty() else pads[0])
+
+
+func _show_controls(device: int) -> void:
+	controls_device = device
+	var restart := "R"
+	if device < 0:
+		$HUD/Controls.text = keyboard_controls
+	else:
+		var pad := Input.get_joy_name(device).to_lower()
+		var jump := "Bottom button"
+		restart = "Start"
+		if "dualsense" in pad or "ps5" in pad or "playstation" in pad:
+			jump = "×"
+			restart = "Options"
+		elif "nintendo" in pad or "switch" in pad:
+			jump = "B"
+			restart = "+"
+		$HUD/Controls.text = "Left stick or D-pad   Move       %s   Jump       Right stick   Turn       %s   Restart" % [jump, restart]
+	if $Bell.rung:
+		$HUD/Goal.text = "You rang the bell!   %s to play again" % restart
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	var dragging: bool = event is InputEventMouseMotion and (event.button_mask & MOUSE_BUTTON_MASK_LEFT) != 0
+	var device := controls_device
+	if event is InputEventJoypadButton and event.pressed:
+		device = event.device
+	elif event is InputEventJoypadMotion and absf(event.axis_value) > 0.25:
+		if event.axis in [JOY_AXIS_LEFT_X, JOY_AXIS_LEFT_Y, JOY_AXIS_RIGHT_X]:
+			device = event.device
+	elif dragging or (event is InputEventKey and event.pressed):
+		device = -1
+	if device != controls_device:
+		_show_controls(device)
 	if event.is_action_pressed("restart"):
 		get_tree().reload_current_scene()
-	if event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_LEFT:
+	if dragging:
 		yaw -= event.relative.x * 0.008
 
 
 func _process(delta: float) -> void:
+	yaw -= Input.get_axis("look_left", "look_right") * TURN_SPEED * delta
 	follow_cat(1.0 - exp(-9.0 * delta))
 	if not $Bell.rung and cat.position.distance_to($Bell.position + Vector3.UP * 0.31) < 1.12:
 		$Bell.ring()
-		$HUD/Goal.text = "You rang the bell!   R to play again"
+		_show_controls(controls_device)
 
 
 func follow_cat(weight: float) -> void:
 	var focus := cat.position * Vector3(1, 0.53, 1) + Vector3.UP * 1.07
+	# Smooth the cat's movement, keeping the orbit centered during a turn.
+	camera_focus = camera_focus.lerp(focus, weight)
 	var offset := Vector3(0, 7.6, 8.15).rotated(Vector3.UP, yaw)
-	camera.position = camera.position.lerp(focus + offset, weight)
+	camera.position = camera_focus + offset
 	camera.rotation = Vector3(deg_to_rad(-35), yaw, 0)
 
 
